@@ -1,6 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* Claude Code rewrites settings.json itself, so only enforce the keys below and keep everything else it writes. */ -}}
-{{- $managed := dict "idleCompaction" false -}}
+{{- $managed := dict "idleCompaction" false "attribution" (dict "commit" "" "pr" "") -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $settings = .chezmoi.stdin | fromJson -}}
@@ -12,7 +12,10 @@
 {{-   end -}}
 {{- end -}}
 {{- if $needsUpdate -}}
-{{ mergeOverwrite $settings $managed | toPrettyJson }}
+{{-   range $key, $value := $managed -}}
+{{-     $_ := set $settings $key $value -}}
+{{-   end -}}
+{{ $settings | toPrettyJson }}
 {{ else -}}
 {{ .chezmoi.stdin }}
 {{- end -}}
