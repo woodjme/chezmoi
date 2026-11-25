@@ -22,3 +22,10 @@ These are common instructions for Jamie's agents across all scenarios.
   - Test failures
   - Test flakiness
   - If you see one, even if it is not caused by what you are working on right now, still get it fixed.
+
+## Browser Automation
+
+- Use Brave, not Google Chrome, whenever you drive a browser with the chrome-devtools MCP or the chrome-devtools-axi skill.
+  - Brave lives at `/Applications/Brave Browser.app/Contents/MacOS/Brave Browser`.
+  - For chrome-devtools-axi, set `CHROME_DEVTOOLS_AXI_EXECUTABLE_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"` on each command.
+  - For the chrome-devtools MCP, launch it with `--executablePath "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"`.
