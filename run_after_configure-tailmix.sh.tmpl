@@ -57,7 +57,7 @@ if ! command -v tailmix >/dev/null 2>&1; then
     done
 fi
 
-profiles=$(tailmix profiles list --json | jq -r '.profiles[].name')
+profiles=$(tailmix profiles list --json | jq -r '(.profiles // [])[].name')
 
 names=()
 items=()
@@ -73,7 +73,7 @@ done
 
 # Sign in before applying routing, so accepted routes and DNS domains can
 # take effect straight away.
-needs_login=$(tailmix profiles list --json | jq -r '.profiles[] | select(.backendState == "NeedsLogin") | .name')
+needs_login=$(tailmix profiles list --json | jq -r '(.profiles // [])[] | select(.backendState == "NeedsLogin") | .name')
 logins=()
 for name in "${names[@]}"; do
     grep -qxF "$name" <<<"$needs_login" && logins+=("$name")
