@@ -19,9 +19,6 @@
 Library
 Pictures/Wallpapers
 {{- end }}
-{{ if not .installDesktopApps -}}
-Library/LaunchAgents/local.InstantSpaceSwitcher.plist
-{{- end }}
 
 # Written by Claude Code when it loads a mod
 .claude/mods/*/.claude-plugin/types

@@ -71,8 +71,7 @@ if [ "$(defaults read com.apple.universalaccess FontSizeCategory 2>/dev/null \
     text_size_ok=false
 fi
 
-# Swaps sliding and zooming animations for fades, which also covers Space
-# switching whenever InstantSpaceSwitcher is not running.
+# Swaps sliding and zooming animations for fades, including Space switching.
 reduce_motion_ok=false
 if [ "$(defaults read com.apple.universalaccess reduceMotion 2>/dev/null)" = "1" ]; then
     reduce_motion_ok=true
@@ -87,18 +86,6 @@ fi
 icloud_desktop_ok=false
 if [ "$(defaults read com.apple.finder FXICloudDriveDesktop 2>/dev/null)" = "1" ]; then
     icloud_desktop_ok=true
-fi
-
-#######################################
-# Instant space switching
-#######################################
-
-# Only checked once installed, as the install is skipped when desktop apps are
-# disabled.
-ISS_APP="/Applications/InstantSpaceSwitcher.app"
-iss_running=true
-if [ -d "$ISS_APP" ] && ! pgrep -xq InstantSpaceSwitcher; then
-    iss_running=false
 fi
 
 #######################################
@@ -138,10 +125,5 @@ if [ "$icloud_desktop_ok" != true ]; then
     echo -e "  ${YELLOW}!${NC} Desktop and Documents are not syncing with iCloud"
     echo "    Turn on Desktop & Documents Folders in System Settings > your name >"
     echo "    iCloud > iCloud Drive. It cannot be scripted, as iCloud owns that setting."
-fi
-
-if [ "$iss_running" != true ]; then
-    echo -e "  ${YELLOW}!${NC} InstantSpaceSwitcher is not running, so switching Spaces animates"
-    echo "    Open it from /Applications. It starts at login from then on."
 fi
 echo ""
