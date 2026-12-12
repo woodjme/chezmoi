@@ -90,6 +90,11 @@ install_cask slack "Slack" "/Applications/Slack.app"
 install_cask discord "Discord" "/Applications/Discord.app"
 install_cask whatsapp "WhatsApp" "/Applications/WhatsApp.app"
 install_cask vivid-app "Vivid" "/Applications/Vivid.app"
+install_cask moonlight "Moonlight" "/Applications/Moonlight.app"
+install_cask plex "Plex" "/Applications/Plex.app"
+install_cask rustdesk "RustDesk" "/Applications/RustDesk.app"
+install_cask telegram "Telegram" "/Applications/Telegram.app"
+install_cask vlc "VLC" "/Applications/VLC.app"
 
 # mas is installed here rather than with the other CLI tools because that
 # script runs after this one.
@@ -100,6 +105,8 @@ fi
 
 install_app_store_app 441258766 "Magnet"
 install_app_store_app 1295203466 "Windows App"
+install_app_store_app 1292995895 "HomeCam"
+install_app_store_app 1639692859 "WattsConnected"
 
 if [ ${#failed_apps[@]} -gt 0 ]; then
     echo -e "${YELLOW}Some apps did not install: ${failed_apps[*]}${NC}"
