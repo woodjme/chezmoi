@@ -1,5 +1,6 @@
 {{ if not .use1PasswordAWS -}}
 .aws/
+.kube/
 {{- end }}
 {{ if not .installAITools -}}
 /AGENTS.md

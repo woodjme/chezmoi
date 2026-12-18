@@ -5,7 +5,7 @@
 {{- $onepasswordAccount := "VPQCCQFI3JDYXFMSOBODVLTKZM" -}}
 {{- $use1PasswordAWS := false -}}
 {{- if $install1Password -}}
-{{- $use1PasswordAWS = promptBoolOnce . "use1PasswordAWS" "Template AWS config/credentials from 1Password documents (requires 1Password CLI and documents named 'aws-config' and 'aws-credentials') (y/n)" -}}
+{{- $use1PasswordAWS = promptBoolOnce . "use1PasswordAWS" "Template AWS and Kubernetes config from 1Password documents (requires 1Password CLI and documents named 'aws-config', 'aws-credentials' and 'kube-config') (y/n)" -}}
 {{- end -}}
 {{- $useCommitSigning := promptBoolOnce . "useCommitSigning" "Enable git commit signing (y/n)" -}}
 {{- $use1PasswordSign := false -}}

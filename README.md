@@ -50,3 +50,18 @@ If you started with HTTPS and want to switch to SSH:
 cd $(chezmoi source-path)
 git remote set-url origin git@github.com:woodjme/chezmoi.git
 ```
+
+## Kubernetes clusters
+
+`~/.kube/config` comes from the `kube-config` document in the Chezmoi 1Password vault, like the AWS files.
+It holds every cluster, so `k9s` and `kubectl` need no `KUBECONFIG`: switch in k9s with `:ctx`.
+
+To add a cluster by hand, merge its login into the file, save it back to 1Password, and apply:
+
+```bash
+KUBECONFIG=~/.kube/config:new-cluster.yaml kubectl config view --raw --flatten > /tmp/kube-config
+op document edit kube-config /tmp/kube-config --vault Chezmoi --file-name config
+rm /tmp/kube-config && chezmoi apply ~/.kube
+```
+
+Give the new context, cluster and user unique names first: k3s calls all three `default`.
