@@ -48,6 +48,11 @@ check_installed kubectl || brew install kubectl
 # tfenv
 check_installed tfenv || brew install tfenv
 
+# tofuenv (OpenTofu version manager). Versions live outside the Homebrew
+# keg, which brew upgrade replaces.
+export TOFUENV_CONFIG_DIR="$HOME/.tofuenv"
+check_installed tofuenv || brew install tofuenv
+
 # n (node version manager)
 check_installed n || brew install n
 
@@ -563,6 +568,17 @@ if ! check_installed tfenv; then
     fi
 fi
 
+# tofuenv (Linux - all distributions)
+if ! check_installed tofuenv; then
+    echo "Installing tofuenv..."
+    if [ ! -d "$HOME/.tofuenv" ]; then
+        git clone --depth=1 https://github.com/tofuutils/tofuenv.git "$HOME/.tofuenv"
+        # Export for current session (PATH is managed in .zshrc by chezmoi)
+        export PATH="$HOME/.tofuenv/bin:$PATH"
+        echo -e "${GREEN}✓${NC} tofuenv installed successfully"
+    fi
+fi
+
 {{- end }}
 
 {{- if eq .chezmoi.os "linux" }}
@@ -584,6 +600,12 @@ if ! check_installed tree-sitter; then
 fi
 {{- end }}
 
+# OpenTofu itself, through tofuenv, until a version is installed
+if command -v tofuenv >/dev/null 2>&1 && ! tofuenv list >/dev/null 2>&1; then
+    tofuenv install latest
+    tofuenv use latest
+fi
+
 echo ""
 echo -e "${GREEN}All tools installed successfully!${NC}"
 echo ""
@@ -596,7 +618,9 @@ command -v rg >/dev/null 2>&1 && echo "  - ripgrep: $(rg --version 2>&1 | head -
 command -v nvim >/dev/null 2>&1 && printf "  - neovim: %s\n" "$(nvim --version 2>&1 | head -n1)"
 command -v aws >/dev/null 2>&1 && echo "  - aws-cli: $(aws --version 2>&1 | cut -d' ' -f1)"
 command -v kubectl >/dev/null 2>&1 && echo "  - kubectl: $(kubectl version --client 2>/dev/null | grep 'Client Version' | sed 's/.*: //' | cut -d' ' -f1)"
-[ -f "$HOME/.tfenv/bin/tfenv" ] && echo "  - tfenv: $($HOME/.tfenv/bin/tfenv --version)"
+command -v tfenv >/dev/null 2>&1 && echo "  - tfenv: $(tfenv --version | head -n1 | awk '{print $2}')"
+command -v tofuenv >/dev/null 2>&1 && echo "  - tofuenv: $(tofuenv --version | head -n1 | awk '{print $2}')"
+command -v tofu >/dev/null 2>&1 && tofu version >/dev/null 2>&1 && echo "  - opentofu: $(tofu version | head -n1 | awk '{print $2}')"
 command -v htop >/dev/null 2>&1 && echo "  - htop: $(htop --version | head -n1 | cut -d' ' -f2)"
 command -v btop >/dev/null 2>&1 && echo "  - btop: $(btop --version 2>&1 | head -n1 | sed -E 's/.*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
 command -v curl >/dev/null 2>&1 && echo "  - curl: $(curl --version 2>&1 | head -n1 | cut -d' ' -f2)"
